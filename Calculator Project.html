@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<!-- saved from url=(0062)file:///C:/Users/Okino%20Segun/Desktop/CACULATOR.JS/index.html -->
+<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+  
+  <title>Calculator Project</title>
+  <style>
+    body {
+      margin: 0;
+      background:rgb(255, 240, 245); /* Light pink background */
+      font-family: 'Segoe UI', sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      height: 100vh;
+    }
+
+    h1 {
+      color:rgb(214, 51, 132);
+      font-size: 40px;
+      margin-right: 100px;
+      margin-bottom: 5px;
+    }
+
+    .calculator {
+  background:rgb(255, 228, 236);
+  padding: 20px;
+  border-radius: 20px;
+  box-shadow: 0 10px 20px rgba(255, 105, 180, 0.3);
+  width: 300px;
+  border: 3px solid rgb(122, 28, 69); 
+}
+
+    
+
+    .display {
+      background:rgb(255, 209, 220);
+      color:rgb(122, 28, 69);
+      font-size: 2em;
+      padding: 20px;
+      border: 3px solid rgb(122, 28, 69);
+      border-radius: 20px;
+      text-align: right;
+      margin-bottom: 20px;
+      height: 60px;
+      overflow-x: auto;
+    }
+
+    .buttons {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+    }
+
+    button {
+      font-size: 1.5em;
+      padding: 15px;
+      border: none;
+      border-radius: 10px;
+      background:rgb(249, 181, 197);
+      color: white;
+      cursor: pointer;
+      transition: 0.2s ease;
+      box-shadow: 0 4px 6px rgba(249, 181, 197, 0.4);
+    }
+
+    button:hover {
+      background:rgb(244, 140, 161);
+    }
+
+    .equal {
+      background:rgb(255, 105, 180);
+      color: white;
+    }
+
+    .equal:hover {
+      background:rgb(231, 84, 160);
+    }
+
+    .clear {
+      background:rgb(255, 107, 129);
+      color: white;
+    }
+
+    .clear:hover {
+      background:rgb(229, 83, 109);
+    }
+
+    .backspace {
+      background:rgb(255, 154, 162);
+      color: white;
+    }
+
+    .backspace:hover {
+      background:rgb(248, 113, 160);
+    }
+  </style>
+</head>
+<body>
+
+  <h1>F-Calculator</h1>
+
+  <div class="calculator">
+    <div class="display" id="display">0</div>
+    <div class="buttons">
+      <button onclick="clearDisplay()" class="clear">C</button>
+      <button onclick="backspace()" class="backspace">←</button>
+      <button onclick="appendValue(&#39;%&#39;)">%</button>
+      <button onclick="appendValue(&#39;/&#39;)">÷</button>
+
+      <button onclick="appendValue(&#39;7&#39;)">7</button>
+      <button onclick="appendValue(&#39;8&#39;)">8</button>
+      <button onclick="appendValue(&#39;9&#39;)">9</button>
+      <button onclick="appendValue(&#39;*&#39;)">×</button>
+
+      <button onclick="appendValue(&#39;4&#39;)">4</button>
+      <button onclick="appendValue(&#39;5&#39;)">5</button>
+      <button onclick="appendValue(&#39;6&#39;)">6</button>
+      <button onclick="appendValue(&#39;-&#39;)">−</button>
+
+      <button onclick="appendValue(&#39;1&#39;)">1</button>
+      <button onclick="appendValue(&#39;2&#39;)">2</button>
+      <button onclick="appendValue(&#39;3&#39;)">3</button>
+      <button onclick="appendValue(&#39;+&#39;)">+</button>
+
+      <button onclick="appendValue(&#39;0&#39;)">0</button>
+      <button onclick="appendValue(&#39;.&#39;)">.</button>
+      <button onclick="appendValue(&#39;**&#39;)">^</button>
+      <button onclick="calculate()" class="equal">=</button>
+    </div>
+  </div>
+
+  <script>
+    let display = document.getElementById("display");
+    let expression = "";
+
+    function appendValue(value) {
+      if (display.innerText === "0" || display.innerText === "Error") {
+        expression = value;
+      } else {
+        expression += value;
+      }
+      display.innerText = expression;
+    }
+
+    function clearDisplay() {
+      expression = "";
+      display.innerText = "0";
+    }
+
+    function backspace() {
+      if (expression.length > 0) {
+        expression = expression.slice(0, -1);
+        display.innerText = expression || "0";
+      }
+    }
+
+    function calculate() {
+      try {
+        let result = eval(expression);
+        display.innerText = result;
+        expression = result.toString();
+      } catch {
+        display.innerText = "Error";
+        expression = "";
+      }
+    }
+  </script>
+
+
+
+
+</body></html>
